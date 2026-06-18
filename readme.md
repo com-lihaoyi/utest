@@ -750,7 +750,7 @@ assertCompileError("true * false").check(
 ```
 
 Note that the position-string needs to exactly match the line of code the
-compile-error occured on. This includes any whitespace on the left, as well as
+compile-error occurred on. This includes any whitespace on the left, as well as
 any unrelated code or comments sharing the same line as the `assertCompileError`
 expression.
 
