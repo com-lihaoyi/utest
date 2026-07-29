@@ -750,7 +750,7 @@ assertCompileError("true * false").check(
 ```
 
 Note that the position-string needs to exactly match the line of code the
-compile-error occured on. This includes any whitespace on the left, as well as
+compile-error occurred on. This includes any whitespace on the left, as well as
 any unrelated code or comments sharing the same line as the `assertCompileError`
 expression.
 
@@ -772,7 +772,7 @@ pass to update the literal:
 ```text
 X test.utest.examples.HelloTests.test 75ms 
   utest.AssertionError: Actual value does not match golden data in file
-  /Users/lihaoyi/Github/utest/utest/test/src/test/utest/examples/HelloTests.scala
+  /Users/lihaoyi/GitHub/utest/utest/test/src/test/utest/examples/HelloTests.scala
   Run tests with UTEST_UPDATE_GOLDEN_TESTS=1 to apply the following patch to update the golden value
   goldenValue != actualValue:
   - List(1, 2, 3, 4)
@@ -853,14 +853,14 @@ test("test"){
       |Hear me moo
       |I weigh twice as much as you
       |And I look good on the barbecue""".stripMargin
-  assertGoldenFile(expected, java.nio.file.Path.of("/Users/lihaoyi/Github/utest/hello.txt"))
+  assertGoldenFile(expected, java.nio.file.Path.of("/Users/lihaoyi/GitHub/utest/hello.txt"))
 }
 ```
 
 ```text
 X test.utest.examples.HelloTests.test 72ms 
   utest.AssertionError: Actual value does not match golden data in file
-  /Users/lihaoyi/Github/utest/hello.txt
+  /Users/lihaoyi/GitHub/utest/hello.txt
   Run tests with UTEST_UPDATE_GOLDEN_TESTS=1 to apply the following patch to update the golden value
   goldenValue != actualValue:
   - I am cow
@@ -1097,7 +1097,7 @@ def formatResultColor(success: Boolean) = toggledColor(
 def formatMillisColor = toggledColor(utest.shaded.fansi.Bold.Faint)
 ```
 
-Any methods overriden on your own custom `Framework` apply to every `TestSuite`
+Any methods overridden on your own custom `Framework` apply to every `TestSuite`
 that is run. If you want to further customize how a single `TestSuite`'s output
 is formatted, you can override `utestFormatter` on that test suite.
 
