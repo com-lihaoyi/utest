@@ -131,7 +131,7 @@ object utest extends Module {
     ) ++ (if(crossScalaVersion.startsWith("2")) Seq(
       mvn"org.scala-lang:scala-reflect:$crossScalaVersion"
     ) else Seq())
-    def scalaJSVersion = "1.19.0"
+    def scalaJSVersion = "1.23.0"
     object test extends ScalaJSTests with UtestTestModule{
       def resources = super[UtestTestModule].resources() ++ super[ScalaJSTests].resources()
       def scalacOptions = Seq("-Yrangepos")
