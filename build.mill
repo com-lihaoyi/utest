@@ -104,7 +104,7 @@ object utest extends Module {
     def mvnDeps = Seq(
       mvn"com.lihaoyi::sourcecode::0.4.3-M5",
       mvn"org.scala-sbt:test-interface::1.0",
-      mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
+      mvn"org.scala-lang.modules::scala-collection-compat::2.14.0",
     ) ++ (if (crossScalaVersion.startsWith("2")) Seq(
       mvn"org.portable-scala::portable-scala-reflect::$scalaReflectVersion",
       mvn"org.scala-lang:scala-reflect:$crossScalaVersion"
@@ -127,7 +127,7 @@ object utest extends Module {
       mvn"com.lihaoyi::sourcecode::0.4.3-M5",
       mvn"org.scala-js::scalajs-test-interface:${scalaJSVersion()}".withDottyCompat(crossScalaVersion),
       mvn"org.portable-scala::portable-scala-reflect::$scalaReflectVersion".withDottyCompat(crossScalaVersion),
-      mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
+      mvn"org.scala-lang.modules::scala-collection-compat::2.14.0",
     ) ++ (if(crossScalaVersion.startsWith("2")) Seq(
       mvn"org.scala-lang:scala-reflect:$crossScalaVersion"
     ) else Seq())
@@ -149,7 +149,7 @@ object utest extends Module {
     def mvnDeps = Seq(
       mvn"com.lihaoyi::sourcecode::0.4.3-M5",
       mvn"org.scala-native::test-interface::${scalaNativeVersion()}",
-      mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
+      mvn"org.scala-lang.modules::scala-collection-compat::2.14.0",
     )
 
     def scalaNativeVersion = "0.5.8"
