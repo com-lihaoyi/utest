@@ -102,7 +102,7 @@ object utest extends Module {
       else Seq.empty[Dep]
 
     def mvnDeps = Seq(
-      mvn"com.lihaoyi::sourcecode::0.4.3-M5",
+      mvn"com.lihaoyi::sourcecode::0.4.6",
       mvn"org.scala-sbt:test-interface::1.0",
       mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
     ) ++ (if (crossScalaVersion.startsWith("2")) Seq(
@@ -124,7 +124,7 @@ object utest extends Module {
       )
       else Seq.empty[Dep]
     def mvnDeps = Seq(
-      mvn"com.lihaoyi::sourcecode::0.4.3-M5",
+      mvn"com.lihaoyi::sourcecode::0.4.6",
       mvn"org.scala-js::scalajs-test-interface:${scalaJSVersion()}".withDottyCompat(crossScalaVersion),
       mvn"org.portable-scala::portable-scala-reflect::$scalaReflectVersion".withDottyCompat(crossScalaVersion),
       mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
@@ -147,7 +147,7 @@ object utest extends Module {
       )
       else Seq.empty[Dep]
     def mvnDeps = Seq(
-      mvn"com.lihaoyi::sourcecode::0.4.3-M5",
+      mvn"com.lihaoyi::sourcecode::0.4.6",
       mvn"org.scala-native::test-interface::${scalaNativeVersion()}",
       mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
     )
