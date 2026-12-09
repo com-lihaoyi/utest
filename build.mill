@@ -152,7 +152,7 @@ object utest extends Module {
       mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
     )
 
-    def scalaNativeVersion = "0.5.8"
+    def scalaNativeVersion = "0.5.13"
     object test extends ScalaNativeTests with UtestTestModule{
       def resources = super[UtestTestModule].resources() ++ super[ScalaNativeTests].resources()
       def scalacOptions = Seq("-Yrangepos")
