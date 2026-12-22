@@ -1,18 +1,34 @@
+//| mill-version: 1.4.1
 //| mill-opts: ["--jobs=0.5C"]
 //| mvnDeps:
 //| - com.github.lolgab::mill-mima_mill1:0.2.0
 //| - com.lihaoyi::mill-contrib-buildinfo:$MILL_VERSION
 package build
+
 import mill._, scalalib._, scalajslib._, scalanativelib._, publish._
 import mill.util.VcsVersion
 import mill.contrib.buildinfo.BuildInfo
 import com.github.lolgab.mill.mima._
 
+object Vers {
+  val scalaVersions = "2.12.20" :: "2.13.16" :: "3.3.6" :: communityBuildDottyVersion
+  val scalaJsVersion = "1.19.0"
+  val scalaNativeVersion = "0.5.8"
+  val portableScalaReflectVersion = "1.1.3"
+}
+
+object Deps {
+  val fansi = mvn"com.lihaoyi::fansi:0.5.1"
+  val portableScalaReflect = mvn"org.portable-scala::portable-scala-reflect::${Vers.portableScalaReflectVersion}"
+  val pprint = mvn"com.lihaoyi::pprint:0.9.5"
+  val sbtTestInterface = mvn"org.scala-sbt:test-interface::1.0"
+  def scalaReflect(scalaVersion: String) = mvn"org.scala-lang:scala-reflect:$scalaVersion"
+  def scalaCompiler(scalaVersion: String) = mvn"org.scala-lang:scala-compiler:${scalaVersion}"
+  val scalaCollectionCompat = mvn"org.scala-lang.modules::scala-collection-compat::2.13.0"
+  val sourcecode = mvn"com.lihaoyi::sourcecode::0.4.6"
+}
+
 val communityBuildDottyVersion = sys.props.get("dottyVersion").toList
-
-val scalaVersions = "2.12.20" :: "2.13.16" :: "3.3.6" :: communityBuildDottyVersion
-
-val scalaReflectVersion = "1.1.3"
 
 trait MimaCheck extends Mima {
   def mimaPreviousVersions = VcsVersion.vcsState().lastTag.toSeq
@@ -67,8 +83,8 @@ trait UtestMainModule extends CrossScalaModule with UtestModule with PlatformSca
     resolveUnpackShade(
       defaultResolver().classpath(
         Seq(
-          mvn"com.lihaoyi::pprint:0.9.5",
-          mvn"com.lihaoyi::fansi:0.5.1"
+          Deps.pprint,
+          Deps.fansi
         ),
         sources = true
       ).filter(_.path.last match{
@@ -91,23 +107,23 @@ trait UtestTestModule extends BuildInfo with TestModule {
 }
 
 object utest extends Module {
-  object jvm extends Cross[JvmUtestModule](scalaVersions)
+  object jvm extends Cross[JvmUtestModule](Vers.scalaVersions)
   trait JvmUtestModule
     extends UtestMainModule {
     def compileMvnDeps =
       if (crossScalaVersion.startsWith("2")) Seq(
-        mvn"org.scala-lang:scala-reflect:${crossScalaVersion}",
-        mvn"org.scala-lang:scala-compiler:${crossScalaVersion}"
+        Deps.scalaReflect(crossScalaVersion),
+        Deps.scalaCompiler(crossScalaVersion)
       )
       else Seq.empty[Dep]
 
     def mvnDeps = Seq(
-      mvn"com.lihaoyi::sourcecode::0.4.6",
-      mvn"org.scala-sbt:test-interface::1.0",
-      mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
+      Deps.sourcecode,
+      Deps.sbtTestInterface,
+      Deps.scalaCollectionCompat
     ) ++ (if (crossScalaVersion.startsWith("2")) Seq(
-      mvn"org.portable-scala::portable-scala-reflect::$scalaReflectVersion",
-      mvn"org.scala-lang:scala-reflect:$crossScalaVersion"
+      Deps.portableScalaReflect,
+      Deps.scalaReflect(crossScalaVersion)
     ) else Seq())
     object test extends ScalaTests with UtestTestModule{
       def resources = super[UtestTestModule].resources() ++ super[ScalaTests].resources()
@@ -115,44 +131,44 @@ object utest extends Module {
     }
   }
 
-  object js extends Cross[JsUtestModule](scalaVersions)
+  object js extends Cross[JsUtestModule](Vers.scalaVersions)
   trait JsUtestModule extends UtestMainModule with ScalaJSModule{
     def compileMvnDeps =
       if (crossScalaVersion.startsWith("2")) Seq(
-        mvn"org.scala-lang:scala-reflect:${crossScalaVersion}",
-        mvn"org.scala-lang:scala-compiler:${crossScalaVersion}"
+        Deps.scalaReflect(crossScalaVersion),
+        Deps.scalaCompiler(crossScalaVersion)
       )
       else Seq.empty[Dep]
     def mvnDeps = Seq(
-      mvn"com.lihaoyi::sourcecode::0.4.3-M5",
+      Deps.sourcecode,
       mvn"org.scala-js::scalajs-test-interface:${scalaJSVersion()}".withDottyCompat(crossScalaVersion),
-      mvn"org.portable-scala::portable-scala-reflect::$scalaReflectVersion".withDottyCompat(crossScalaVersion),
-      mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
+      Deps.portableScalaReflect.withDottyCompat(crossScalaVersion),
+      Deps.scalaCollectionCompat
     ) ++ (if(crossScalaVersion.startsWith("2")) Seq(
-      mvn"org.scala-lang:scala-reflect:$crossScalaVersion"
+      Deps.scalaReflect(crossScalaVersion)
     ) else Seq())
-    def scalaJSVersion = "1.19.0"
+    def scalaJSVersion = Vers.scalaJsVersion
     object test extends ScalaJSTests with UtestTestModule{
       def resources = super[UtestTestModule].resources() ++ super[ScalaJSTests].resources()
       def scalacOptions = Seq("-Yrangepos")
     }
   }
 
-  object native extends Cross[NativeUtestModule](scalaVersions)
+  object native extends Cross[NativeUtestModule](Vers.scalaVersions)
   trait NativeUtestModule extends UtestMainModule with ScalaNativeModule {
     def compileMvnDeps =
       if (crossScalaVersion.startsWith("2")) Seq(
-        mvn"org.scala-lang:scala-reflect:${crossScalaVersion}",
-        mvn"org.scala-lang:scala-compiler:${crossScalaVersion}"
+        Deps.scalaReflect(crossScalaVersion),
+        Deps.scalaCompiler(crossScalaVersion)
       )
       else Seq.empty[Dep]
     def mvnDeps = Seq(
-      mvn"com.lihaoyi::sourcecode::0.4.3-M5",
+     Deps.sourcecode,
       mvn"org.scala-native::test-interface::${scalaNativeVersion()}",
-      mvn"org.scala-lang.modules::scala-collection-compat::2.13.0",
+      Deps.scalaCollectionCompat
     )
 
-    def scalaNativeVersion = "0.5.8"
+    def scalaNativeVersion = Vers.scalaNativeVersion
     object test extends ScalaNativeTests with UtestTestModule{
       def resources = super[UtestTestModule].resources() ++ super[ScalaNativeTests].resources()
       def scalacOptions = Seq("-Yrangepos")
