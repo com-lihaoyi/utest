@@ -24,7 +24,7 @@ object Deps {
   val sbtTestInterface = mvn"org.scala-sbt:test-interface::1.0"
   def scalaReflect(scalaVersion: String) = mvn"org.scala-lang:scala-reflect:$scalaVersion"
   def scalaCompiler(scalaVersion: String) = mvn"org.scala-lang:scala-compiler:${scalaVersion}"
-  val scalaCollectionCompat = mvn"org.scala-lang.modules::scala-collection-compat::2.13.0"
+  val scalaCollectionCompat = mvn"org.scala-lang.modules::scala-collection-compat::2.14.0"
   val sourcecode = mvn"com.lihaoyi::sourcecode::0.4.6"
 }
 
