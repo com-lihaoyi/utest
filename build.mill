@@ -13,7 +13,7 @@ import com.github.lolgab.mill.mima._
 object Vers {
   val scalaVersions = "2.12.20" :: "2.13.16" :: "3.3.6" :: communityBuildDottyVersion
   val scalaJsVersion = "1.23.0"
-  val scalaNativeVersion = "0.5.8"
+  val scalaNativeVersion = "0.5.14"
   val portableScalaReflectVersion = "1.1.3"
 }
 
