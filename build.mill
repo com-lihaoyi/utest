@@ -31,7 +31,7 @@ object Deps {
 val communityBuildDottyVersion = sys.props.get("dottyVersion").toList
 
 trait MimaCheck extends Mima {
-  def mimaPreviousVersions = VcsVersion.vcsState().lastTag.toSeq
+  def mimaPreviousVersions = Seq("0.10.0-RC1")
   override def mimaBinaryIssueFilters: T[Seq[ProblemFilter]] = Seq(
     // shaded internal thing not for public use
     ProblemFilter.exclude[MissingClassProblem]("utest.shaded.app.tulz.diff.*")
