@@ -96,7 +96,16 @@ object GoldenFix {
       val (startLine, startCol) = lineColumnLookup(fix.startOffset, lineNumberLookupTable)
       val (endLine, endCol) = lineColumnLookup(fix.endOffset, lineNumberLookupTable)
       println(s"Updating line:column $startLine:$startCol to $endLine:$endCol")
-      val indentedContents = goldenLiteralPrinter(fix.contents).linesWithSeparators.mkString(" " * startCol)
+      val printed = goldenLiteralPrinter(fix.contents)
+      val indentedContents = fix.contents match {
+        case s: String if (s.contains('\n') || s.contains('\r')) && printed == "\"\"\"" + s + "\"\"\"" =>
+          // Keep source indentation out of the value, including on empty lines.
+          // Protect a literal margin character on the first line as well.
+          val firstMargin = if (s.linesWithSeparators.next().trim.startsWith("|")) "|" else ""
+          val lines = printed.drop(3).linesWithSeparators.mkString(" " * (startCol + 2) + "|")
+          "\"\"\"" + firstMargin + lines + ".stripMargin"
+        case _ => printed.linesWithSeparators.mkString(" " * startCol)
+      }
       text = text.patch(
         fix.startOffset + lengthOffset, indentedContents,
         fix.endOffset - fix.startOffset

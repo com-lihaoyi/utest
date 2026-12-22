@@ -229,6 +229,23 @@ object GoldenFixTests extends utest.TestSuite {
       )
       Predef.assert(replaced == "Hello1234World6789")
     }
+    test("multilineString") {
+      val original = "  \"\"\"old\n    |text\"\"\".stripMargin"
+      val replaced = GoldenFix.applyToText(
+        original,
+        Seq(GoldenFix(null, "core\n    Doc!\n\n|Tasks:\n", 2, original.length)),
+        utest.framework.Formatter.goldenLiteralPrinter
+      )
+      Predef.assert(replaced == "  \"\"\"core\n    |    Doc!\n    |\n    ||Tasks:\n    |\"\"\".stripMargin")
+    }
+    test("leadingMarginInString") {
+      val replaced = GoldenFix.applyToText(
+        "  ()",
+        Seq(GoldenFix(null, "  |first\nnext", 2, 4)),
+        utest.framework.Formatter.goldenLiteralPrinter
+      )
+      Predef.assert(replaced == "  \"\"\"|  |first\n    |next\"\"\".stripMargin")
+    }
     test("replaceIndented") {
       val replaced = GoldenFix.applyToText(
         """Hello
