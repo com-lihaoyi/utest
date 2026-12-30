@@ -1,4 +1,4 @@
-µTest 0.10.0-RC1
+µTest 0.10.0-RC2
 ====================================================================================================
 
 
@@ -88,8 +88,8 @@ can immediately begin defining and running tests programmatically.
 
 
 ```scala
-libraryDependencies += "com.lihaoyi" %% "utest" % "0.10.0-RC1" % "test" // Scala-JVM
-libraryDependencies += "com.lihaoyi" %%% "utest" % "0.10.0-RC1" % "test" // Scala.js or Scala-Native
+libraryDependencies += "com.lihaoyi" %% "utest" % "0.10.0-RC2" % "test" // Scala-JVM
+libraryDependencies += "com.lihaoyi" %%% "utest" % "0.10.0-RC2" % "test" // Scala.js or Scala-Native
 
 testFrameworks += new TestFramework("utest.runner.Framework")
 ```
@@ -97,8 +97,8 @@ testFrameworks += new TestFramework("utest.runner.Framework")
 Or Mill:
 
 ```scala
-def mvnDeps = Seq(mvn"com.lihaoyi::utest:0.10.0-RC1") // Scala-JVM
-def mvnDeps = Seq(mvn"com.lihaoyi::utest::0.10.0-RC1") // Scala.js or Scala-Native
+def mvnDeps = Seq(mvn"com.lihaoyi::utest:0.10.0-RC2") // Scala-JVM
+def mvnDeps = Seq(mvn"com.lihaoyi::utest::0.10.0-RC2") // Scala.js or Scala-Native
 
 def testFramework = "utest.runner.Framework"
 ```
@@ -1491,8 +1491,22 @@ libraries are currently at.
 Changelog
 =========
 
+0.10.0-RC2
+----------
+
+* Fix: Keep indentation out of multiline golden string values [#428](https://github.com/com-lihaoyi/utest/pull/428)
+* Update sourcecode to 0.4.6 [#430](https://github.com/com-lihaoyi/utest/pull/430)
+* Update Mill to 1.4.1 and cleanup `build.mill` [431](https://github.com/com-lihaoyi/utest/pull/431)
+* Update Scala Native to 0.5.14 [#432](https://github.com/com-lihaoyi/utest/pull/432)
+* Update ScalaJS to 1.23.0 [#433](https://github.com/com-lihaoyi/utest/pull/433)
+* Update Scala 2.12 to 2.12.21 [434](https://github.com/com-lihaoyi/utest/pull/434)
+* Update Scala 2.13 to 2.13.18 [435](https://github.com/com-lihaoyi/utest/pull/435)
+* Update Scala 3 to 3.3.9 [436](https://github.com/com-lihaoyi/utest/pull/436)
+* Update scala-collection-compat to 2.14.0 [437](https://github.com/com-lihaoyi/utest/pull/437)
+
+
 0.10.0-RC1
-------
+----------
 
 * Added support for `assertGoldenFolder` [#414](https://github.com/com-lihaoyi/utest/pull/414)
 
