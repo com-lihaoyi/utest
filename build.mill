@@ -11,9 +11,9 @@ import mill.contrib.buildinfo.BuildInfo
 import com.github.lolgab.mill.mima._
 
 object Vers {
-  val scalaVersions = "2.12.21" :: "2.13.18" :: "3.3.9" :: communityBuildDottyVersion
+  val scalaVersions = "2.12.21" :: "2.13.18" :: "3.3.7" :: communityBuildDottyVersion
   val scalaJsVersion = "1.23.0"
-  val scalaNativeVersion = "0.5.14"
+  val scalaNativeVersion = "0.5.9"
   val portableScalaReflectVersion = "1.1.3"
 }
 
