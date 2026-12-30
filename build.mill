@@ -164,7 +164,7 @@ object utest extends Module {
       else Seq.empty[Dep]
     def mvnDeps = Seq(
      Deps.sourcecode,
-      mvn"org.scala-native::test-interface::${scalaNativeVersion()}",
+      mvn"org.scala-native::test-interface-sbt-defs::${scalaNativeVersion()}",
       Deps.scalaCollectionCompat
     )
 
