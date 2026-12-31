@@ -52,7 +52,8 @@ object Tracer {
 
   def codeOf[T](expr: Expr[T])(using Quotes): String =
     import quotes.reflect._
-    expr.asTerm.pos.sourceCode.get
+    val term = expr.asTerm
+    term.pos.sourceCode.getOrElse(term.show)
 
   private def tracingMap(logger: Expr[TestValue => Unit])(using quotes: Quotes) =
     import quotes.reflect._
@@ -64,7 +65,8 @@ object Tracer {
 
       override def transformTerm(tree: Term)(owner: Symbol): Term = {
         tree match {
-          case i @ Apply(Select(lhs, "=="), Seq(rhs)) =>
+          case i @ Apply(Select(lhs, "=="), Seq(rhs))
+            if lhs.pos.sourceCode.isDefined && rhs.pos.sourceCode.isDefined =>
             '{
               val tmpLhs = ${transformTerm(lhs)(owner).asExpr}
               val tmpRhs = ${transformTerm(rhs)(owner).asExpr}
@@ -119,7 +121,7 @@ object Tracer {
         '{
           val tmp: t = $x
           $logger(TestValue.Single(
-            ${Expr(expr.asTerm.pos.sourceCode.get)},
+            ${Expr(codeOf(expr))},
             Some(shaded.pprint.TPrint.default[T].render(shaded.pprint.TPrintColors.Colors)),
             tmp
           ))
