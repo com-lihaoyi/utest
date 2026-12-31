@@ -65,9 +65,6 @@ object Tracer {
 
       override def transformTerm(tree: Term)(owner: Symbol): Term = {
         tree match {
-          // Only trace equalities whose operands have source code available.
-          // Code inlined from other compilation units (e.g. `inline def`s from
-          // libraries) has no source code, so we leave it as-is
           case i @ Apply(Select(lhs, "=="), Seq(rhs))
             if lhs.pos.sourceCode.isDefined && rhs.pos.sourceCode.isDefined =>
             '{
