@@ -39,6 +39,12 @@ class QueryTests extends utest.TestSuite{
     }
     test{
       check(
+        parse("""files."one, two.txt".read"""),
+        Right(List(Tree("files", Tree("one, two.txt", Tree("read")))))
+      )
+    }
+    test{
+      check(
         parse("hello.world.1"),
         Right(List(Tree("hello", Tree("world", Tree("1")))))
       )
