@@ -1310,7 +1310,7 @@ ScalaJS, with minor differences:
   `ExecutionContexts` like `utest.ExecutionContext.runNow` or
   `scala.scalajs.concurrent.JSExecutionContext.runNow` work. When run via SBT,
   `--parallel` has no effect.
-- [Eventually and Continually](#eventually-and-continually) are not supported,
+- [Eventually and Continually](#asserteventually-and-assertcontinually) are not supported,
   as they rely on a blocking retry-loop whereas you can't block in ScalaJS.
 
 Apart from these differences, there should be no problem compiling uTest
