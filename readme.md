@@ -301,13 +301,23 @@ sbt 'myproject/test-only -- example.NestedTests.outer2.inner3'
 ./mill myProject.test example.NestedTests.outer2.inner3
 ```
 
-You can also wrap the test selector in double quotes, which lets you run test
-whose path segments contain spaces or other special characters:
+If a test name contains spaces, quote the selector so it reaches uTest as
+one argument:
 
 ```sh
 sbt 'myproject/test-only -- "example.NestedTests.segment with spaces.inner"'
 
 ./mill myProject.test "example.NestedTests.segment with spaces.inner"
+```
+
+uTest treats dots as path separators and commas as separators between
+selectors. To match either character literally, put double quotes around
+the individual test name. In a POSIX shell, single quotes around the whole
+argument preserve those double quotes:
+
+```sh
+./mill myProject.test 'example.FileTests."input.txt"'
+./mill myProject.test 'example.FileTests."one, two"'
 ```
 
 You can run groups of tests by providing the path to the block enclosing all of
